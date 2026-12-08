@@ -1,0 +1,64 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Student List - RARA{% endblock %}
+
+{% block content %}
+<div class="rara-card">
+    <div class="rara-card-header">
+        <div class="d-flex align-items-center gap-3">
+            <h2 class="h4 mb-0 fw-bold">Student List</h2>
+            <span class="rara-count-pill">{{ students_rara|length }} Enrolled</span>
+        </div>
+        <a href="{% url 'student_create' %}" class="btn btn-rara-emerald btn-sm">
+            + Add Student
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        {% if students_rara %}
+        <table class="table table-hover mb-0 rara-table">
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Course</th>
+                    <th>Year Level</th>
+                    <th>Email</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student_rara in students_rara %}
+                <tr>
+                    <td><span class="rara-id-pill">{{ student_rara.student_id }}</span></td>
+                    <td class="fw-semibold text-dark">{{ student_rara.name }}</td>
+                    <td>{{ student_rara.age }}</td>
+                    <td>
+                        {% if student_rara.course == 'BSIT' %}
+                        <span class="rara-badge-bsit">{{ student_rara.course }}</span>
+                        {% elif student_rara.course == 'BSHM' %}
+                        <span class="rara-badge-bshm">{{ student_rara.course }}</span>
+                        {% else %}
+                        <span class="rara-badge-neutral">{{ student_rara.course }}</span>
+                        {% endif %}
+                    </td>
+                    <td><span class="badge text-bg-light border">Year {{ student_rara.year_level }}</span></td>
+                    <td class="rara-email">{{ student_rara.email }}</td>
+                    <td class="text-end text-nowrap">
+                        <a href="{% url 'student_update' student_rara.pk %}" class="btn btn-outline-dark btn-sm me-1">Edit</a>
+                        <a href="{% url 'student_delete' student_rara.pk %}" class="btn btn-outline-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="p-5 text-center text-muted">
+            <p class="mb-3">No student records found in the database.</p>
+            <a href="{% url 'student_create' %}" class="btn btn-rara-emerald btn-sm">+ Add First Student</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

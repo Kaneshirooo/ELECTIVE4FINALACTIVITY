@@ -1,0 +1,30 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Delete Teacher - RARA{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="rara-card">
+            <div class="rara-card-header" style="border-bottom-color: #ef4444;">
+                <h2 class="h4 mb-0 fw-bold">Delete Teacher</h2>
+                <span class="badge text-bg-danger">Confirmation Required</span>
+            </div>
+            <div class="p-4">
+                <p class="mb-4">
+                    Are you sure you want to remove
+                    <strong>{{ teacher_rara.name }}</strong>
+                    (<span class="rara-id-pill">{{ teacher_rara.teacher_id }}</span>)?
+                </p>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-end gap-2 pt-2 border-top">
+                        <a href="{% url 'teacher_list' %}" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-danger fw-semibold">Confirm Delete</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

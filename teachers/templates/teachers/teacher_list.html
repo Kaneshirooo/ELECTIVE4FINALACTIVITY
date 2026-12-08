@@ -1,0 +1,54 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Teacher List - RARA{% endblock %}
+
+{% block content %}
+<div class="rara-card">
+    <div class="rara-card-header">
+        <div class="d-flex align-items-center gap-3">
+            <h2 class="h4 mb-0 fw-bold">Teacher List</h2>
+            <span class="rara-count-pill">{{ teachers_rara|length }} Faculty</span>
+        </div>
+        <a href="{% url 'teacher_create' %}" class="btn btn-rara-emerald btn-sm">
+            + Add Teacher
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        {% if teachers_rara %}
+        <table class="table table-hover mb-0 rara-table">
+            <thead>
+                <tr>
+                    <th>Teacher ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Subject</th>
+                    <th>Email</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for teacher_rara in teachers_rara %}
+                <tr>
+                    <td><span class="rara-id-pill">{{ teacher_rara.teacher_id }}</span></td>
+                    <td class="fw-semibold text-dark">{{ teacher_rara.name }}</td>
+                    <td>{{ teacher_rara.age }}</td>
+                    <td><span class="rara-badge-bsit">{{ teacher_rara.subject }}</span></td>
+                    <td class="rara-email">{{ teacher_rara.email }}</td>
+                    <td class="text-end text-nowrap">
+                        <a href="{% url 'teacher_update' teacher_rara.pk %}" class="btn btn-outline-dark btn-sm me-1">Edit</a>
+                        <a href="{% url 'teacher_delete' teacher_rara.pk %}" class="btn btn-outline-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="p-5 text-center text-muted">
+            <p class="mb-3">No teacher records found in the database.</p>
+            <a href="{% url 'teacher_create' %}" class="btn btn-rara-emerald btn-sm">+ Add First Teacher</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
