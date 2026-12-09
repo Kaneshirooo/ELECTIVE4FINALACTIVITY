@@ -10,7 +10,7 @@
             <span class="rara-count-pill">{{ teachers_rara|length }} Faculty</span>
         </div>
         <a href="{% url 'teacher_create' %}" class="btn btn-rara-emerald btn-sm">
-            + Add Teacher
+            + Add Teacherrrr
         </a>
     </div>
 
@@ -36,8 +36,10 @@
                     <td><span class="rara-badge-bsit">{{ teacher_rara.subject }}</span></td>
                     <td class="rara-email">{{ teacher_rara.email }}</td>
                     <td class="text-end text-nowrap">
-                        <a href="{% url 'teacher_update' teacher_rara.pk %}" class="btn btn-outline-dark btn-sm me-1">Edit</a>
-                        <a href="{% url 'teacher_delete' teacher_rara.pk %}" class="btn btn-outline-danger btn-sm">Delete</a>
+                        <a href="{% url 'teacher_update' teacher_rara.pk %}"
+                            class="btn btn-outline-dark btn-sm me-1">Edit</a>
+                        <a href="{% url 'teacher_delete' teacher_rara.pk %}"
+                            class="btn btn-outline-danger btn-sm">Delete</a>
                     </td>
                 </tr>
                 {% endfor %}
