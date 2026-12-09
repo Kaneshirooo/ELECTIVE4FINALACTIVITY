@@ -20,7 +20,7 @@
             <thead>
                 <tr>
                     <th>Student ID</th>
-                    <th>Name</th>
+                    <th>Nameee</th>
                     <th>Age</th>
                     <th>Course</th>
                     <th>Year Level</th>
@@ -46,8 +46,10 @@
                     <td><span class="badge text-bg-light border">Year {{ student_rara.year_level }}</span></td>
                     <td class="rara-email">{{ student_rara.email }}</td>
                     <td class="text-end text-nowrap">
-                        <a href="{% url 'student_update' student_rara.pk %}" class="btn btn-outline-dark btn-sm me-1">Edit</a>
-                        <a href="{% url 'student_delete' student_rara.pk %}" class="btn btn-outline-danger btn-sm">Delete</a>
+                        <a href="{% url 'student_update' student_rara.pk %}"
+                            class="btn btn-outline-dark btn-sm me-1">Edit</a>
+                        <a href="{% url 'student_delete' student_rara.pk %}"
+                            class="btn btn-outline-danger btn-sm">Delete</a>
                     </td>
                 </tr>
                 {% endfor %}
